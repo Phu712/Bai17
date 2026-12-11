@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phòng thí nghiệm ảo – Tách chất khỏi hỗn hợp</title>
+<meta name="claude:search" content="Mô phỏng tương tác cho Bài 17 KHTN 6 (Kết nối tri thức): học sinh dự đoán cách tách rồi tự điều khiển thí nghiệm lọc nước đục, cô cạn nước muối và chiết dầu ăn khỏi nước, kèm câu hỏi dừng hình và cảnh báo an toàn. Giống phòng thí nghiệm ảo kiểu PhET.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f4f7f6;--ink:#15302c;--mut:#51635f;--card:#fff;--line:#cfdcd8;--acc:#0e7c6b;--accInk:#fff;--water:#8cc9e8;--mud:#8a6a4a;--residue:#5b4128;--oil:#e0a526;--bad:#b3372b;--ok:#1f7a45;--glass:#5d7a75;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c1a;--ink:#e3efec;--mut:#9fb5b0;--card:#162826;--line:#2b4440;--acc:#3cc4ad;--accInk:#06201c;--water:#4a95b8;--oil:#d9a02a;--bad:#ff8a7a;--ok:#6fd49a;--glass:#8aa8a2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1c1a;--ink:#e3efec;--mut:#9fb5b0;--card:#162826;--line:#2b4440;--acc:#3cc4ad;--accInk:#06201c;--water:#4a95b8;--oil:#d9a02a;--bad:#ff8a7a;--ok:#6fd49a;--glass:#8aa8a2;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{flex:1 1 180px;text-align:left;padding:10px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.tabs small{display:block;color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.box h2{font-size:1.05rem;margin:0 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.opts button:focus-visible,.tabs button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.fb{min-height:1.5em;margin:8px 0 0;font-weight:500}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:640px){.stage{grid-template-columns:1fr}}
+svg{width:100%;height:auto;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.gl{fill:none;stroke:var(--glass);stroke-width:2.5;stroke-linejoin:round}
+.st{fill:none;stroke:var(--mud);stroke-width:3}
+svg text{fill:var(--mut);font:11px "Be Vietnam Pro",system-ui,sans-serif}
+ol{margin:0;padding-left:1.2em}
+ol li{color:var(--mut);padding:3px 0}
+ol li.on{color:var(--ink);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--acc);margin:10px 0 2px}
+.status{font-weight:500;min-height:1.5em}
+.warn{border-left:4px solid var(--bad);padding:6px 10px;color:var(--ink);background:color-mix(in srgb,var(--bad) 10%,var(--card));border-radius:6px;font-size:.92rem}
+.reset{margin-top:6px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Phòng thí nghiệm ảo: Tách chất khỏi hỗn hợp</h1>
+<p class="sub">Bài 17, KHTN 6. Hãy dự đoán trước, rồi tự điều khiển thí nghiệm để kiểm chứng dự đoán. Mô phỏng không thay cho thí nghiệm thật và không thay SGK.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="box"><h2>1. Dự đoán: cách tách nào phù hợp?</h2>
+<p id="mix" style="margin:0 0 8px"></p>
+<div class="opts" id="pred"></div><p class="fb" id="pfb" aria-live="polite"></p></div>
+<div class="box"><h2>2. Tự làm thí nghiệm</h2>
+<div class="stage"><svg id="sv" viewBox="0 0 320 260" role="img" aria-label="Mô phỏng thí nghiệm"></svg>
+<div><ol id="steps"></ol>
+<label for="sl" id="ctl" style="display:block;margin-top:10px;font-weight:500"></label>
+<input id="sl" type="range" min="0" max="100" value="0">
+<p class="status" id="stat" aria-live="polite"></p>
+<button class="reset" id="rs">Làm lại từ đầu</button></div></div>
+<p class="warn" id="safe" style="margin:12px 0 0"></p></div>
+<div class="box"><h2>3. Câu hỏi dừng hình</h2>
+<p id="qq" style="margin:0 0 8px"></p><div class="opts" id="qo"></div><p class="fb" id="qfb" aria-live="polite"></p></div>
+</main>
+<script>
+const M=['Lắng, gạn','Lọc','Cô cạn','Chiết'];
+const S={
+loc:{n:'Nước đục',s:'nước lẫn đất',mix:'Hỗn hợp: nước lẫn đất (chất rắn không tan trong nước).',ans:'Lọc',
+ok:'Đúng. Hạt đất lớn hơn lỗ giấy lọc nên bị giữ lại.',hint:'Gạn chỉ rót phần trong ở trên, hạt mịn vẫn lẫn. Cần dụng cụ giữ được hạt rắn nhỏ.',
+steps:[['Gấp giấy lọc, đặt vào phễu, làm ướt cho áp sát',0],['Rót từ từ theo đũa thủy tinh vào phễu',.05],['Đất bị giữ lại trên giấy lọc, nước đi qua phễu',.4],['So sánh nước sau lọc với nước ban đầu',.95]],
+ctl:'Kéo để rót hỗn hợp vào phễu',safe:'An toàn: nước sau lọc chỉ trong hơn, vẫn có chất tan và vi sinh vật, tuyệt đối không uống.',
+q:'Nước sau khi lọc có uống được ngay không?',o:['Chưa, nước trong hơn nhưng còn chất tan và vi sinh vật','Được, vì đã sạch hoàn toàn','Được, nếu để thật lạnh'],a:0,
+st:p=>p==0?'Chưa rót.':p<.9?'Nước đang chảy qua giấy lọc.':'Phần nước hứng được trong hơn, đất nằm lại trên giấy lọc.',
+svg:p=>{const h=Math.min(p*5,1)*(1-Math.max(0,(p-.85)/.15))*34,src=44*(1-p);
+return `<defs><clipPath id="c1"><path d="M95 45H225L170 125V152H150V125Z"/></clipPath></defs>
+<path d="M12 50V106H72V50" class="gl"/><rect x="13" y="${106-src}" width="58" height="${src}" fill="var(--mud)"/>
+<path d="M95 45H225L170 125V152H150V125Z" class="gl"/>
+<g clip-path="url(#c1)"><rect x="90" y="${125-h}" width="140" height="${h+30}" fill="var(--mud)" opacity=".85"/><ellipse cx="160" cy="121" rx="${16*p}" ry="${6*p}" fill="var(--residue)"/></g>
+${p>0&&p<1?'<path d="M72 54Q122 50 140 90" class="st"/>':''}
+<path d="M118 175V245H202V175" class="gl"/><rect x="120" y="${244-52*p}" width="80" height="${52*p}" fill="var(--water)"/>
+${p>.05&&p<.97?'<circle cx="160" cy="166" r="3" fill="var(--water)"/>':''}
+<text x="232" y="62">Giấy lọc, phễu</text><text x="206" y="232">Nước sau lọc</text>${p>.5?'<text x="236" y="122">Đất ở lại</text>':''}`}},
+co:{n:'Nước muối',s:'muối tan trong nước',mix:'Hỗn hợp: muối ăn tan trong nước.',ans:'Cô cạn',
+ok:'Đúng. Nước bay hơi khi đun, muối ở lại thành tinh thể.',hint:'Muối tan trong nước nên giấy lọc không giữ lại được. Hãy nghĩ đến chất nào bay hơi được.',
+steps:[['GV đeo kính bảo hộ, rót nước muối vào chén sứ trên kiềng',0],['Đun nhẹ bằng đèn cồn, nước bay hơi dần',.05],['Ngừng đun khi còn ít nước',.88],['Nhiệt còn lại làm bay hơi nốt, muối kết tinh',.95]],
+ctl:'Kéo để đun nóng (do GV làm mẫu ngoài đời thật)',safe:'An toàn: chỉ GV thực hiện, đeo kính bảo hộ; không đun đến khô hẳn vì muối dễ bắn ra gây bỏng.',
+q:'Vì sao ngừng đun khi trong chén còn ít nước?',o:['Để nhiệt còn lại làm bay hơi nốt, tránh muối bắn ra gây bỏng','Để muối không tan lại','Vì đèn cồn hết cồn'],a:0,
+st:p=>p==0?'Chưa đun.':p<.88?'Đang đun, nước giảm dần.':'Đã tắt đèn cồn, những giọt cuối bay hơi.',
+svg:p=>{const L=50*(1-p);
+return `<defs><clipPath id="c2"><path d="M85 110Q160 215 235 110Z"/></clipPath></defs>
+<path d="M85 118H235M92 118L66 222M228 118L254 222" class="gl"/>
+<path d="M85 110Q160 215 235 110Z" class="gl"/>
+<g clip-path="url(#c2)"><rect x="80" y="${162-L}" width="160" height="${L+6}" fill="var(--water)"/></g>
+<g opacity="${Math.max(0,Math.min(1,(p-.55)*3))}" fill="#fff" stroke="var(--glass)"><rect x="135" y="153" width="9" height="9"/><rect x="152" y="156" width="8" height="8"/><rect x="168" y="152" width="10" height="10"/><rect x="185" y="155" width="8" height="8"/></g>
+<rect x="135" y="222" width="50" height="26" rx="6" class="gl"/><path d="M156 222V210H164V222" class="gl"/>
+${p>0&&p<.88?'<path d="M160 208C141 194 150 184 160 172C170 184 179 194 160 208Z" fill="var(--oil)"/>':''}
+<g fill="none" stroke="var(--mut)" stroke-width="2" opacity="${p>0?(p<.9?.7:.3):0}"><path d="M130 100q-8-14 0-26t0-24"/><path d="M160 96q-8-14 0-26t0-24"/><path d="M190 100q-8-14 0-26t0-24"/></g>
+<text x="238" y="106">Chén sứ</text>${p>.6?'<text x="196" y="176">Muối kết tinh</text>':''}`}},
+chiet:{n:'Dầu ăn và nước',s:'hai chất lỏng không trộn lẫn',mix:'Hỗn hợp: dầu ăn và nước (hai chất lỏng không hòa tan vào nhau).',ans:'Chiết',
+ok:'Đúng. Hai chất lỏng tách thành hai lớp nên dùng phễu chiết.',hint:'Cả hai chất đều là chất lỏng. Chúng có trộn lẫn được vào nhau không?',
+steps:[['Đổ hỗn hợp vào phễu chiết, để yên cho tách lớp',0],['Đặt cốc dưới phễu, mở khóa từ từ',.01],['Lớp nước ở dưới chảy ra trước',.3],['Đóng khóa ngay khi lớp nước vừa hết',.78]],
+ctl:'Kéo để mở khóa phễu từ từ (đóng khóa đúng lúc!)',safe:'An toàn: phễu chiết là dụng cụ thủy tinh, cầm vững, đặt cốc hứng bên dưới.',
+q:'Vì sao dầu ăn nằm ở lớp trên?',o:['Dầu nhẹ hơn nước và không hòa tan vào nước','Dầu nặng hơn nước','Dầu tan hết trong nước'],a:0,
+st:p=>{if(p==0)return 'Khóa đang đóng.';if(p<.72)return 'Lớp nước đang chảy ra.';if(p<=.82)return 'Lớp nước sắp hết, đóng khóa ngay.';return 'Dầu đã chảy xuống cốc. Đóng khóa quá muộn, hãy làm lại.'},
+svg:p=>{const q=Math.min(p/.8,1),ov=p>.8?(p-.8)/.2:0,Hw=70*(1-q),Ho=60*(1-ov),yw=190-Hw,yo=yw-Ho;
+return `<defs><clipPath id="c3"><path d="M118 40H202L170 150V190H150V150Z"/></clipPath></defs>
+<g clip-path="url(#c3)"><rect x="110" y="${yw}" width="100" height="${Hw}" fill="var(--water)"/><rect x="110" y="${yo}" width="100" height="${Ho}" fill="var(--oil)"/></g>
+<path d="M118 40H202L170 150V190H150V150Z" class="gl"/>
+<rect x="138" y="162" width="44" height="6" rx="3" fill="var(--glass)" transform="rotate(${p>0?90:0} 160 165)"/>
+${p>0&&p<1?`<path d="M160 190V214" stroke="${ov>0?'var(--oil)':'var(--water)'}" stroke-width="3"/>`:''}
+<path d="M120 208V256H200V208" class="gl"/><rect x="122" y="${254-40*q}" width="76" height="${40*q}" fill="var(--water)"/>${ov>0?`<rect x="122" y="${254-40*q-30*ov}" width="76" height="${30*ov}" fill="var(--oil)"/>`:''}
+<text x="214" y="${(yw+yo)/2+4}" >${Ho>3?'Dầu (nhẹ hơn, ở trên)':''}</text><text x="214" y="${yw+Hw/2+4}">${Hw>3?'Nước (ở dưới)':''}</text>`}}
+};
+let cur='loc',tabs=document.getElementById('tabs'),done={};
+function el(i){return document.getElementById(i)}
+function tabsRender(){tabs.innerHTML='';Object.keys(S).forEach(k=>{const b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-selected',k==cur);b.innerHTML=(done[k]?'✓ ':'')+S[k].n+'<small>'+S[k].s+'</small>';b.onclick=()=>{cur=k;load()};tabs.appendChild(b)})}
+function draw(){const s=S[cur],p=+el('sl').value/100;el('sv').innerHTML=s.svg(p);el('stat').textContent=s.st(p);
+el('steps').innerHTML=s.steps.map(x=>`<li class="${p>=+x[1]&&(p>0||+x[1]==0)?'on':''}">${x[0]}</li>`).join('')}
+function load(){const s=S[cur];tabsRender();el('mix').textContent=s.mix;el('pfb').textContent='';el('pfb').className='fb';
+el('pred').innerHTML='';M.forEach(m=>{const b=document.createElement('button');b.textContent=m;b.onclick=()=>{const r=m==s.ans;b.className=r?'ok':'no';el('pfb').className='fb '+(r?'ok':'no');el('pfb').textContent=r?s.ok:s.hint};el('pred').appendChild(b)});
+el('sl').value=0;el('ctl').textContent=s.ctl;el('safe').textContent=s.safe;
+el('qq').textContent=s.q;el('qfb').textContent='';el('qfb').className='fb';el('qo').innerHTML='';
+s.o.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{const r=i==s.a;b.className=r?'ok':'no';el('qfb').className='fb '+(r?'ok':'no');el('qfb').textContent=r?'Chính xác. Hãy đối chiếu thêm với SGK trang 60–63.':'Chưa đúng. Hãy xem lại thí nghiệm ở trên rồi chọn lại.';if(r){done[cur]=1;tabsRender()}};el('qo').appendChild(b)});
+draw()}
+el('sl').oninput=draw;el('rs').onclick=()=>{el('sl').value=0;draw()};
+load();
+</script>
+</body>
+</html>

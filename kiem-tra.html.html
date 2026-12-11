@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kiểm tra nhanh Bài 17 – Tách chất khỏi hỗn hợp</title>
+<meta name="claude:search" content="Trắc nghiệm 10 câu cho Bài 17 KHTN 6 (Kết nối tri thức) gồm phần Thám tử bắt lỗi AI. Tự chấm điểm, gợi ý ngay khi trả lời sai, và bảng thống kê cho giáo viên theo từng câu và từng lỗi nhận thức. Giống Kahoot hoặc Quizizz bản đơn giản.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f4f7f6;--ink:#15302c;--mut:#51635f;--card:#fff;--line:#cfdcd8;--acc:#0e7c6b;--accInk:#fff;--bad:#b3372b;--ok:#1f7a45;--amb:#b7791f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c1a;--ink:#e3efec;--mut:#9fb5b0;--card:#162826;--line:#2b4440;--acc:#3cc4ad;--accInk:#06201c;--bad:#ff8a7a;--ok:#6fd49a;--amb:#e8b04a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1c1a;--ink:#e3efec;--mut:#9fb5b0;--card:#162826;--line:#2b4440;--acc:#3cc4ad;--accInk:#06201c;--bad:#ff8a7a;--ok:#6fd49a;--amb:#e8b04a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.4rem;margin:0 0 4px}h2{font-size:1.1rem;margin:0 0 8px}
+.sub,.mut{color:var(--mut)}
+.nav{display:flex;gap:8px;margin:12px 0 16px}
+.nav button{padding:8px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;cursor:pointer}
+.nav button[aria-selected=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+button,input,textarea{font:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:var(--accInk);font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:500}
+input[type=text]{padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;max-width:240px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--acc)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.opt:disabled{cursor:default}
+.ai{display:inline-block;font-size:.85rem;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--amb) 20%,var(--card));color:var(--ink);margin-bottom:6px}
+.msg{margin:10px 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:6px}
+.msg.no{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.wrap{overflow-x:auto}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.92rem}.row b{flex:0 0 3.2em}.row .t{flex:1;height:14px;background:var(--line);border-radius:4px;overflow:hidden}.row .t i{display:block;height:100%}
+.big{font-size:2.4rem;font-weight:700;margin:0}
+textarea{width:100%;min-height:90px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Kiểm tra nhanh: Tách chất khỏi hỗn hợp</h1>
+<p class="sub">Bài 17, KHTN 6 (Kết nối tri thức). 10 câu, có phần "Thám tử bắt lỗi AI".</p>
+<div class="nav" role="tablist"><button role="tab" id="t1" aria-selected="true">Làm bài</button><button role="tab" id="t2" aria-selected="false">Bảng của giáo viên</button></div>
+<div id="app"></div>
+</main>
+<script>
+const Q=[
+["Làm muối từ nước biển, người ta dùng cách tách nào?",["Cô cạn","Lọc","Chiết","Lắng, gạn"],"Muối tan trong nước. Khi nước bay hơi, muối ở lại thành tinh thể.","Muối tan trong nước hay không tan?","Chọn cách tách theo tính chất"],
+["Dụng cụ nào dùng để tách dầu ăn khỏi nước?",["Phễu chiết","Phễu và giấy lọc","Chén sứ và đèn cồn","Cốc và đũa thủy tinh"],"Dầu và nước tách thành hai lớp, phễu chiết cho lớp dưới chảy ra trước.","Hai chất lỏng tách lớp thì cần dụng cụ có khóa.","Dụng cụ thí nghiệm"],
+["Cách chiết dựa vào tính chất nào của hai chất lỏng?",["Không hòa tan vào nhau","Cùng bay hơi ở một nhiệt độ","Có cùng màu","Có cùng khối lượng"],"Hai chất lỏng không hòa tan vào nhau sẽ tách lớp.","Dầu ăn và nước có trộn lẫn được không?","Cơ sở tính chất vật lí"],
+["Giấy lọc giữ lại những gì?",["Hạt rắn lớn hơn lỗ giấy lọc","Mọi chất tan trong nước","Nước","Hạt rắn nhỏ hơn lỗ giấy lọc"],"Hạt rắn lớn hơn lỗ giấy bị giữ lại, nước và chất tan đi qua.","Hãy nhớ hình ảnh đất ở lại trên giấy lọc.","Cơ sở tính chất vật lí"],
+["Nước phù sa để yên, rồi rót nhẹ phần nước trong ở trên ra cốc khác. Đó là cách nào?",["Lắng, gạn","Lọc","Cô cạn","Chiết"],"Chất rắn lắng xuống, rót phần nước trong ra là gạn. Chưa dùng giấy lọc nên không phải lọc.","Có dùng giấy lọc không?","Nhầm gạn với lọc"],
+["Tách muối ăn ra khỏi hỗn hợp muối và cát, thứ tự đúng là:",["Hòa tan vào nước, lọc bỏ cát, cô cạn nước lọc","Cô cạn, lọc, rồi hòa tan","Lọc ngay hỗn hợp khô, rồi cô cạn","Chiết rồi lọc"],"Muối tan còn cát không tan: hòa tan, lọc giữ cát lại, cô cạn dung dịch để thu muối.","Chất nào tan, chất nào không tan?","Quy trình muối và cát"],
+["AI trả lời: \"Sau khi lọc, nước đục thành nước sạch hoàn toàn, uống được ngay.\" Em sửa thế nào?",["Nước chỉ trong hơn, còn chất tan và vi sinh vật nên chưa uống được","AI nói đúng, uống được","Cho thêm đường rồi uống","Để nguội rồi uống"],"Lọc chỉ giữ hạt rắn. Chất tan và vi sinh vật vẫn còn nên không uống được.","Giấy lọc có giữ được chất tan và vi sinh vật không?","Nước lọc chưa phải nước uống"],
+["AI trả lời: \"Dầu nặng hơn nước nên nằm dưới và chảy ra trước.\" Câu đúng là:",["Dầu nhẹ hơn nước nên nổi ở trên, lớp nước ở dưới chảy ra trước","Dầu nặng hơn nước, AI đúng","Dầu tan trong nước","Dầu và nước tạo một lớp"],"Dầu nổi trên nước vì nhẹ hơn. Lớp nước ở dưới nên chảy ra trước.","Dầu ăn nổi hay chìm trong nước?","Nhầm lớp dầu và nước"],
+["AI trả lời: \"Muốn tách muối khỏi nước muối, chỉ cần lọc.\" Câu đúng là:",["Muối tan trong nước nên lọc không tách được, phải cô cạn","AI đúng, lọc là đủ","Phải dùng phễu chiết","Chỉ cần để yên cho lắng"],"Muối tan thành các hạt rất nhỏ, đi qua giấy lọc. Cô cạn mới thu được muối.","Muối có thấy được trên giấy lọc không?","Chất tan khác chất không tan"],
+["Khi chiết, vì sao phải mở khóa từ từ và đóng khi lớp nước vừa chảy hết?",["Để kiểm soát lượng chảy ra, không cho dầu lẫn xuống nước","Để nước chảy thật nhanh","Để dầu hòa tan vào nước","Để khóa phễu không bị mòn"],"Mở từ từ và đóng đúng ranh giới hai lớp thì hai chất lỏng không bị lẫn lại.","Điều gì xảy ra nếu đóng khóa quá muộn?","Thao tác chiết"]
+];
+const K='bai17_tachchat_v1';
+function load(){try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}}
+function save(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
+const $=s=>document.getElementById(s);
+let st={g:'',i:0,att:0,pts:[],ord:[],done:false};
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(){const g=($('g')&&$('g').value.trim())||'Nhóm ?';st={g:g.slice(0,20),i:0,att:0,pts:[],ord:[],done:false};ask()}
+function home(){$('app').innerHTML=`<div class="card"><h2>Bắt đầu</h2><p class="mut">Nhập mã nhóm (không nhập họ tên). Mỗi câu có 2 lượt trả lời: sai lần đầu sẽ có gợi ý.</p><label for="g">Mã nhóm</label><br><input type="text" id="g" placeholder="Ví dụ: N1" maxlength="20"> <button class="btn" id="go">Vào làm bài</button></div>`;$('go').onclick=start}
+function ask(){const q=Q[st.i];st.att=0;st.ord=shuf([0,1,2,3]);
+$('app').innerHTML=`<div class="card"><div class="bar"><i style="width:${st.i*10}%"></i></div><p class="mut" style="margin:0">Câu ${st.i+1} / 10 · Nhóm ${esc(st.g)}</p>${st.i>=6?'<span class="ai">Thám tử bắt lỗi AI</span>':''}<h2>${q[0]}</h2><div id="o"></div><div id="m" aria-live="polite"></div></div>`;
+st.ord.forEach(k=>{const b=document.createElement('button');b.className='opt';b.textContent=q[1][k];b.onclick=()=>pick(b,k);$('o').appendChild(b)})}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function lock(){document.querySelectorAll('.opt').forEach(b=>b.disabled=true)}
+function pick(b,k){const q=Q[st.i];
+if(k==0){b.classList.add('ok');lock();const p=st.att==0?1:.5;st.pts[st.i]=p;fin(`<div class="msg ok"><b>${p==1?'Đúng rồi!':'Đúng, nhưng ở lượt thứ hai (0,5 điểm).'}</b> ${q[2]}</div>`)}
+else if(st.att==0){b.classList.add('no');b.disabled=true;st.att=1;$('m').innerHTML=`<div class="msg no"><b>Chưa đúng.</b> Gợi ý: ${q[3]} Hãy thử lại.</div>`}
+else{b.classList.add('no');lock();document.querySelectorAll('.opt').forEach(x=>{if(x.textContent==q[1][0])x.classList.add('ok')});st.pts[st.i]=0;fin(`<div class="msg no"><b>Đáp án đúng đã được đánh dấu.</b> ${q[2]} Hãy đối chiếu SGK tr. 60–63.</div>`)}}
+function fin(h){$('m').innerHTML=h+`<button class="btn" id="nx">${st.i<9?'Câu tiếp theo':'Xem kết quả'}</button>`;$('nx').onclick=()=>{if(st.i<9){st.i++;ask()}else result()}}
+function result(){const tot=st.pts.reduce((a,b)=>a+b,0);const a=load();a.push({g:st.g,t:Date.now(),s:tot,r:st.pts});save(a);
+const miss=[...new Set(st.pts.map((p,i)=>p<1?Q[i][4]:null).filter(Boolean))];
+$('app').innerHTML=`<div class="card"><h2>Kết quả của nhóm ${esc(st.g)}</h2><p class="big">${tot}/10</p><p>${tot>=8?'Rất tốt! Hãy thử giải thích cho bạn khác vì sao em chọn đáp án.':tot>=5?'Khá ổn. Hãy xem lại các nội dung bên dưới.':'Cần ôn lại. Hãy đọc lại SGK tr. 60–63 và làm lại thí nghiệm ảo.'}</p>${miss.length?'<p><b>Nên xem lại:</b></p><ul>'+miss.map(m=>'<li>'+m+'</li>').join('')+'</ul>':'<p>Không có nội dung nào cần xem lại.</p>'}<button class="btn" id="again">Làm lại</button></div>`;$('again').onclick=home}
+function dash(){const a=load();let h='';
+if(!a.length){$('app').innerHTML='<div class="card"><h2>Chưa có dữ liệu</h2><p class="mut">Khi các nhóm làm bài trên thiết bị này, kết quả sẽ hiện ở đây. Dữ liệu lưu trên trình duyệt của thiết bị đang dùng, nên cả lớp nên dùng chung một máy của giáo viên.</p></div>';return}
+const avg=a.reduce((s,x)=>s+x.s,0)/a.length;
+h+=`<div class="card"><h2>Tổng quan</h2><p>${a.length} lượt làm bài · điểm trung bình <b>${avg.toFixed(1)}/10</b></p></div>`;
+h+='<div class="card"><h2>Tỉ lệ đúng ngay lần đầu theo từng câu</h2>';
+const rate=Q.map((q,i)=>a.filter(x=>x.r[i]==1).length/a.length*100);
+rate.forEach((r,i)=>{h+=`<div class="row"><b>Câu ${i+1}</b><span class="t"><i style="width:${r}%;background:${r<60?'var(--bad)':r<80?'var(--amb)':'var(--ok)'}"></i></span><span>${Math.round(r)}%</span></div>`});h+='</div>';
+const weak=Q.map((q,i)=>[q[4],rate[i]]).filter(x=>x[1]<60);const wt=[...new Set(weak.map(x=>x[0]))];
+h+=`<div class="card"><h2>Gợi ý điều chỉnh dạy học</h2>${wt.length?'<p>Dưới 60% số nhóm đúng ngay lần đầu ở các nội dung sau, nên ôn lại hoặc làm lại thí nghiệm liên quan:</p><ul>'+wt.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p>Chưa có nội dung nào dưới 60%. Có thể chuyển sang hoạt động vận dụng.</p>'}</div>`;
+h+='<div class="card"><h2>Các lượt làm bài</h2><div class="wrap"><table><tr><th>Nhóm</th><th>Điểm</th><th>Giờ</th></tr>'+a.slice().reverse().map(x=>`<tr><td>${esc(x.g)}</td><td>${x.s}/10</td><td>${new Date(x.t).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')+'</table></div></div>';
+const csv='nhom,diem,'+Q.map((q,i)=>'c'+(i+1)).join(',')+'\n'+a.map(x=>[x.g.replace(/,/g,' '),x.s,...x.r].join(',')).join('\n');
+h+=`<div class="card"><h2>Sao chép dữ liệu</h2><p class="mut">Chép đoạn dưới đây vào Google Sheets để lưu lại.</p><textarea readonly id="csv">${esc(csv)}</textarea><p><button class="btn ghost" id="rst">Xóa toàn bộ dữ liệu</button></p></div>`;
+$('app').innerHTML=h;let armed=false;$('rst').onclick=function(){if(!armed){armed=true;this.textContent='Bấm lần nữa để xác nhận xóa';return}save([]);dash()}}
+function tab(n){$('t1').setAttribute('aria-selected',n==1);$('t2').setAttribute('aria-selected',n==2);n==1?home():dash()}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);home();
+</script>
+</body>
+</html>
